@@ -82,7 +82,9 @@
 
 .title {
   font-family: var(--font-serif);
-  font-size: clamp(1.8rem, 4vw, 2.5rem);
+  font-size: clamp(1.6rem, 3.5vw, 2.2rem);
+  word-break: keep-all;      /* 中文只在標點、空格處換行，避免詞被切斷 */
+  overflow-wrap: anywhere;   /* 沒有標點的超長標題仍可換行，不會溢出 */
   font-weight: 500;
   color: var(--color-text);
   letter-spacing: 0.06em;
@@ -435,6 +437,8 @@
   font-size: 0.88rem;
   color: var(--color-text);
   line-height: 1.5;
+  word-break: keep-all;      /* 中文只在標點、空格處換行，避免詞被切斷 */
+  overflow-wrap: anywhere;   /* 沒有標點的超長標題仍可換行，不會溢出 */
   letter-spacing: 0.04em;
   margin: 0;
   display: -webkit-box;

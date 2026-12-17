@@ -136,7 +136,9 @@
 
 .featuredTitle {
   font-family: var(--font-serif);
-  font-size: clamp(1.3rem, 2.5vw, 1.8rem);
+  font-size: clamp(1.15rem, 2.2vw, 1.6rem);
+  word-break: keep-all;      /* 中文只在標點、空格處換行，避免詞被切斷 */
+  overflow-wrap: anywhere;   /* 沒有標點的超長標題仍可換行，不會溢出 */
   font-weight: 500;
   color: var(--color-text);
   letter-spacing: 0.06em;
@@ -357,16 +359,19 @@
 
 .cardTitle {
   font-family: var(--font-serif);
-  font-size: 1.05rem;
+  font-size: 0.95rem;
   font-weight: 500;
   color: var(--color-text);
   letter-spacing: 0.05em;
+  word-break: keep-all;      /* 中文只在標點、空格處換行，避免詞被切斷 */
+  overflow-wrap: anywhere;   /* 沒有標點的超長標題仍可換行，不會溢出 */
   line-height: 1.5;
   margin-bottom: 8px;
   display: -webkit-box;
-  -webkit-line-clamp: 1;
+  -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
+  max-height: 3em; /* 2 行上限（line-height 1.5） */
 }
 
 .cardTitleLink {
